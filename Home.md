@@ -282,12 +282,6 @@ Esse princípio diz que você pode intercambiar subclasses a partir de uma super
 
 Classe abstrata “Veículo”
 
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-
-
 public abstract class Veiculo {
      private String nomeCondutor, horaEntrada, placaCarro, automovel;
      private List<VeiculoObserver> observadores = new ArrayList<>();
@@ -476,7 +470,7 @@ Usando o mesmo exemplo do princípio anterior, as classes referentes ao padrão 
 
 - Interface “PagamentoStrategy” e classes “CarroPagamentoStrategy” e “MotoPagamentoStrategy” que demonstram o Princípio de Inversão de Dependências
 
-Interface “PagamentoStrategy”
+Interface “PagamentoStrategy”:
 
 public interface PagamentoStrategy {
         double calcularPagamento(String horasUtilizadas, String minutosUtilizados); 
@@ -547,7 +541,7 @@ public class MotoPagamentoStrategy implements PagamentoStrategy {
 
 ### Conclusão
 
-Nesse trabalho, a partir do uso de padrões e princípios de projeto, conseguimos perceber o quanto isso facilita e permite uma flexibilidade e extensibilidade muito grande no nosso software. Se fizéssemos o mesmo código sem uso dessas boas práticas de projetos, tornaria o código muito mais difícil em questão de coesão, manutenibilidade e flexibilidade. Por exemplo, se não usássemos do padrão Factory na hora de instanciar novos objetos de cada tipo de veículo, poderia se tornar bem mais difícil caso precisássemos futuramente acrescentar algum novo tipo. A mesma coisa com a questão dos pagamentos, usando o padrão Strategy, é bem fácil de criar diferentes estratégias de pagamentos de acordo com cada tipo de veículo, e caso seja preciso acrescentar um novo veículo, é bem simples de criar uma nova estratégia de pagamento para ele. Se não fosse por essas práticas poderia se tornar um código bem complexo e cansativo de se fazer.
+- Nesse trabalho, a partir do uso de padrões e princípios de projeto, conseguimos perceber o quanto isso facilita e permite uma flexibilidade e extensibilidade muito grande no nosso software. Se fizéssemos o mesmo código sem uso dessas boas práticas de projetos, tornaria o código muito mais difícil em questão de coesão, manutenibilidade e flexibilidade. Por exemplo, se não usássemos do padrão Factory na hora de instanciar novos objetos de cada tipo de veículo, poderia se tornar bem mais difícil caso precisássemos futuramente acrescentar algum novo tipo. A mesma coisa com a questão dos pagamentos, usando o padrão Strategy, é bem fácil de criar diferentes estratégias de pagamentos de acordo com cada tipo de veículo, e caso seja preciso acrescentar um novo veículo, é bem simples de criar uma nova estratégia de pagamento para ele. Se não fosse por essas práticas poderia se tornar um código bem complexo e cansativo de se fazer.
 
 ### Dificuldades encontradas
 
