@@ -22,23 +22,21 @@
 
 
 
-> Tela de Ticket Gerado1:
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/b6436534-33db-46d3-8b9c-578d916b27c3)
-> Tela de Ticket Gerado:
+> Tela de Edição de Dados Cadastrais: (mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
 
 
 
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a355c1f7-53b4-48c1-a350-5faa190cb222)
-> Tela de Edição de Dados Cadastrais:
-(mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
+> Tela de Finalização com dados do Cliente
 
 
 
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/08dd53e2-aa18-421c-b68a-d64644a695d8)
-> Tela de Finalização com dados do Cliente
+> Essas são as interfaces do projeto.
 
 
 
