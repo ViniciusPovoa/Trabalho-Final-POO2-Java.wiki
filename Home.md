@@ -12,7 +12,7 @@
 
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/f9d7cee6-95b9-4b1d-bb37-d1f8e0ac5d94)
-* Tela Inicial – EasyPark:
+Acima : Tela Inicial – EasyPark:
 
 
 
@@ -20,26 +20,26 @@
 
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/9e52a430-3e4b-4ed0-ba16-9b6a1a683623)
-* Tela de Cadastro: 
+Acima : Tela de Cadastro: 
 
 
 
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/b6436534-33db-46d3-8b9c-578d916b27c3)
-Tela de Ticket Gerado:
+Acima :  Tela de Ticket Gerado:
 
 
 
-Tela de Edição de Dados Cadastrais:
-(mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
+
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a355c1f7-53b4-48c1-a350-5faa190cb222)
+Acima : Tela de Edição de Dados Cadastrais:
+(mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
 
 
 
 
-Tela de Finalização com dados do Cliente:
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/08dd53e2-aa18-421c-b68a-d64644a695d8)
-
+Acima : Tela de Finalização com dados do Cliente
 
 
 
