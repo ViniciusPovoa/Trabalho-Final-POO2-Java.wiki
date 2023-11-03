@@ -18,15 +18,15 @@
 
 
 
-* Tela de Cadastro: 
+
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/9e52a430-3e4b-4ed0-ba16-9b6a1a683623)
+* Tela de Cadastro: 
 
 
 
 
-Tela de Ticket Gerado:
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/b6436534-33db-46d3-8b9c-578d916b27c3)
-
+Tela de Ticket Gerado:
 
 
 
