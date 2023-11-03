@@ -22,7 +22,7 @@
 > Tela de Cadastro:
 
 
-
+> Tela de Ticket Gerado1:
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/b6436534-33db-46d3-8b9c-578d916b27c3)
 > Tela de Ticket Gerado:
