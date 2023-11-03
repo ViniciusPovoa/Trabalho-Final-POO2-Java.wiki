@@ -554,7 +554,7 @@ Em resumo, desenvolver esse software nos proporcionou uma experiência incrível
 ### Integrantes do Grupo:
 
 Diogo Miranda Silva 12121BSI267
-Vinícius Horácio Marques Póvoa 12121BSI267
+Vinícius Horácio Marques Póvoa 12121BSI207
 
 
 
