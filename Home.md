@@ -464,7 +464,7 @@ public class MotoPagamentoStrategy implements PagamentoStrategy {
 }
 
 
-### Princípio de Inversão de Dependência
+### Princípio de Inversão de Dependências
 
 Usando o mesmo exemplo do princípio anterior, as classes referentes ao padrão Strategy também seguem o princípio de Inversão de Dependência, pois permite que seja possível injetar dependências de estratégias de pagamentos sem o objeto Veículo, tornando o sistema flexível e sendo possível adicionar novas formas de pagamentos
 
