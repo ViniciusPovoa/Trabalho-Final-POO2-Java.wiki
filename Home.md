@@ -12,8 +12,7 @@
 
 - Escolhemos esse sistema para desenvolver para promover a tecnologia, desenvolvendo um software que demonstra um interesse em adotar tecnologia avançada para resolver problemas do mundo real, contribuindo para a modernização do setor de estacionamentos, reduzindo assim a burocracia, pois ele simplifica a quantidade papéis e a administração manual, tornando assim o processo mais eficiente e ecológico.
 
-
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/9095ce82-80ae-454e-9137-cff6059b4f88)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a672e38f-d388-47af-a310-c41adb61563c)
 
 > Acima: Tela Inicial – EasyPark
 
@@ -22,20 +21,20 @@
 
 > Tela de Cadastro:
 
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a912cf4a-bcbc-487d-beca-e892f6746c28)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/86a491ff-d71b-47d3-b504-3797fbcb8c2f)
 
 
 
 
 > Tela com o TicketGerado:
 
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/e0b5faa1-68c6-45c7-b689-dab12d834f67)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/21b156bd-9b80-4c70-8556-962dd3b01d74)
 > Tela de Edição de Dados Cadastrais: (mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
 
 
 
 
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a355c1f7-53b4-48c1-a350-5faa190cb222)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/c1c11a7a-ac51-4d75-8baa-ba0cb4febeea)
 > Tela de Finalização com dados do Cliente:
 
 
