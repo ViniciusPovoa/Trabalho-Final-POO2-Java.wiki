@@ -43,7 +43,7 @@
 #	02 – Padrões de Projeto
 - Utilizamos em nosso projeto diversos Padrões de Projeto, com o objetivo de tornar o software mais extensível e flexível à mudanças futuras, bem como, seguir boas práticas de programação.
 
-- Factory  
+### Factory Abstract
 - O padrão Factory foi utilizado para a criação de novos objetos do tipo Moto e Carro, tornando assim um código com menor acoplamento e com mais encapsulamento, visto que o padrão Factory ajuda a encapsular a criação de objetos e facilitando a reutilização do código.
 
 Criamos primeiro uma Interface VeiculoFactory que contém o método ‘criarVeiculo’
@@ -72,7 +72,7 @@ MotoFactory Implementando a Interface VeiculoFactory:
     }
 }
 
-- Singleton
+### Singleton
 - O padrão Singleton foi utilizado para a criação de uma única instância  da TelaInicial, isso garante que independente de quantas vezes chamarmos o método da classe Singleton ‘getInstance()’, sempre obteremos a mesma instância de ‘Tela Inicial’. 
 
 public class TelaInicialSingleton {
@@ -91,7 +91,7 @@ Classe Estacionamento iniciando uma instância de TelaInicial com Singleton:
         public static void main(String args[]) {
          TelaInicial telaInicial = TelaInicialSingleton.getInstance();
 
-- Visitor
+###  Visitor
 - O padrão Visitor foi utilizado para gerarmos um TicketDialog, através do Visitor, é permitido a funcionalidade de coleta de informações das classes Carro e Moto, sem modificar essas classes diretamente, e essas informações são obtidas para a classe TicketDialog poder extrair e criar um ‘Ticket’.
 
 Classe Abstrata Veículo com método accept:
