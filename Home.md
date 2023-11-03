@@ -3,14 +3,13 @@
 
 
 
-•	01 – Introdução:
+#  •	01 – Introdução:
 
 - O EasyPark é um software criado com o objetivo de simplificar a gestão de estacionamentos. Foi desenvolvido por Vinícius Horácio Marques Póvoa e Diogo Miranda Silva, ambos alunos da UFU. Com esse software, é possível registrar os dados dos clientes, fazer edições quando necessário e calcular o valor que o cliente deve pagar de forma eficiente e conveniente. O próprio sistema calcula o valor conforme o tempo utilizado no estacionamento, facilitando assim no gerenciamento do estacionamento.
 
 - Escolhemos esse sistema para desenvolver para promover a tecnologia, desenvolvendo um software que demonstra um interesse em adotar tecnologia avançada para resolver problemas do mundo real, contribuindo para a modernização do setor de estacionamentos, reduzindo assim a burocracia, pois ele simplifica a quantidade papéis e a administração manual, tornando assim o processo mais eficiente e ecológico.
 
 
-Tela Inicial – EasyPark:
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/f9d7cee6-95b9-4b1d-bb37-d1f8e0ac5d94)
 
 
@@ -41,7 +40,7 @@ Tela de Finalização com dados do Cliente:
 
 
 
-•	02 – Padrões de Projeto
+#	02 – Padrões de Projeto
 - Utilizamos em nosso projeto diversos Padrões de Projeto, com o objetivo de tornar o software mais extensível e flexível à mudanças futuras, bem como, seguir boas práticas de programação.
 
 - Factory  
