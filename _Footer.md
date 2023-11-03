@@ -1,1 +1,1 @@
-EasyPark Software - 2023 
+EasyParking Software - 2023 
