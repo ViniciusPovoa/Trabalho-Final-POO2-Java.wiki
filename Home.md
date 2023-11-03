@@ -1,7 +1,5 @@
-<div style="text-align: center;">
-  <img src="![easyfoto](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/c1311601-9327-41d9-bb68-57363bfc52c6)
-" alt="Descrição da imagem" />
-</div>
+
+![easyfotinha](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/835a93bf-d0f1-4d5f-998d-58ea9e146239)
 
 
 
