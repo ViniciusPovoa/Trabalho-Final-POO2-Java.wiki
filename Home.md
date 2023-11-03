@@ -151,7 +151,125 @@ public class VeiculoInfoVisitor implements VeiculoVisitor {
     }
 
 
+###  Observer
 
+O padrão Observer foi usado no nosso software para observar todas mudanças que ocorrerem nas informações do veículo (nome, tipo de automóvel, placa...) e caso necessário adicionar um novo observador e notificar os observadores existentes quais foram essas mudanças (nesse caso, o Observado é a própria classe Veículo).
+
+- Interface VeiculoObserver que implementa o método veiculoAtualizado que irá atualizar informações do veículo:
+
+public interface VeiculoObserver {
+    void veiculoAtualizado(String nome, String tipo, String placa, String hora);
+}
+
+- A classe abstrata Veiculo implementa os métodos adicionarObservador e notificarObservadores de acordo com o sistema, e implementa também o método atualizarVeiculo que atualiza as informações do veículo e notifica os observadores dessas mudanças
+
+public void adicionarObservador(VeiculoObserver observador) {
+        observadores.add(observador);
+    }
+
+    public void atualizarVeiculo(String nome, String tipo, String placa, String hora) {
+        this.nomeCondutor = nome;
+        this.automovel = tipo;
+        this.placaCarro = placa;
+        this.horaEntrada = hora;
+        notificarObservadores();
+    }
+
+    private void notificarObservadores() {
+        for (VeiculoObserver observador : observadores) {
+            observador.veiculoAtualizado(nomeCondutor, automovel, placaCarro, horaEntrada);
+        }
+    }
+
+
+###  Strategy
+
+Usamos o padrão Strategy para podermos implementar diferentes estratégias de pagamento de acordo com cada tipo de Veículo. Por exemplo, o veículo Carro terá um calculo de valor do pagamento diferente do veículo Moto, dessa forma podemos diferenciar esses pagamentos de forma simples, e torna fácil também de adicionar novos cálculos de pagamentos caso sejam adicionados novos tipos de veículos (Exemplo: caso seja adicionado o veículo Caminhão, basta implementar o método de calcular pagamento do Strategy e modifica-lo da forma que for necessário para o pagamento do caminhão
+
+
+
+- Interface PagamentoStrategy que implementa o método calcularPagamento que será usado pelos diferentes tipos de veículos
+
+public interface PagamentoStrategy {
+    
+    double calcularPagamento(String horasUtilizadas, String minutosUtilizados);
+}
+
+- Classes CarroPagamentoStrategy e MotoPagamentoStrategy que implementam a interface PagamentoStrategy e modificam o método calcularPagamento de acordo com os sesu requisitos específicos
+
+
+
+public class CarroPagamentoStrategy implements PagamentoStrategy {
+    
+    
+    @Override
+    public double calcularPagamento(String horasUtilizadas, String minutosUtilizados) {
+        int horas = Integer.parseInt(horasUtilizadas);
+        int minutos = Integer.parseInt(minutosUtilizados);
+
+        // Converter o tempo total em minutos
+        int tempoTotalMin = horas * 60 + minutos;
+
+        double valor = 0.0;
+
+        // Lógica de cálculo para carros
+        if (tempoTotalMin < 60) {
+            valor = 2.00;
+        } else if (tempoTotalMin == 60) {
+            valor = 4.00;
+        } else if (tempoTotalMin > 60 && tempoTotalMin < 120) {
+            valor = 6.00;
+        } else {
+            // Cálculo adicional, se necessário
+            valor = tempoTotalMin * 0.066;
+        }
+
+        return valor;
+    }
+}
+
+
+public class MotoPagamentoStrategy implements PagamentoStrategy {
+
+
+    @Override
+    public double calcularPagamento(String horasUtilizadas, String minutosUtilizados) {
+        int horas = Integer.parseInt(horasUtilizadas);
+        int minutos = Integer.parseInt(minutosUtilizados);
+
+        // converte o tempo total em minutos
+        int tempoTotalMin = horas * 60 + minutos;
+
+        double valor = 0.0;
+
+ 
+        if (tempoTotalMin < 60) {
+            valor = 1.00;
+        } else if (tempoTotalMin == 60) {
+            valor = 2.00;
+        } else if (tempoTotalMin > 60 && tempoTotalMin < 120) {
+            valor = 3.00;
+        } else {
+
+            valor = tempoTotalMin * 0.033;
+        }
+
+        return valor;
+    }
+}
+
+- Depois na classe TelaInicial instanciamos um objeto Pagamento Strategy e usamos ele pra se adequar com o tipo de pagamento de cada tipo de veículo
+PagamentoStrategy strategy;
+
+            // Verifica o tipo de veículo e define a estratégia apropriada
+            if (carroSelecionado instanceof Carro) {
+                strategy = new CarroPagamentoStrategy();
+            } else if (carroSelecionado instanceof Moto) {
+                strategy = new MotoPagamentoStrategy();
+            } else {
+                // Caso padrão, defina uma estratégia padrão ou trate o erro de alguma forma
+                strategy = null; // Defina a estratégia padrão ou trate o erro de outra forma
+            }
 
 
 
