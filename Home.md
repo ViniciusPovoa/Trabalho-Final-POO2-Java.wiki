@@ -30,7 +30,7 @@
 
 
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a355c1f7-53b4-48c1-a350-5faa190cb222)
-> Tela de Finalização com dados do Cliente
+> Tela de Finalização com dados do Cliente:
 
 
 
