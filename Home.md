@@ -365,7 +365,10 @@ public abstract class Veiculo {
             observador.veiculoAtualizado(nomeCondutor, automovel, placaCarro, horaEntrada);
         }
     }
-public abstract void accept(VeiculoVisitor visitor);}
+
+public abstract void accept(VeiculoVisitor visitor);
+
+}
 
 Subclasse “Carro”
 
@@ -381,13 +384,17 @@ public class Carro extends Veiculo {
 }
 
 Subclasse “Moto”
+
 public class Moto extends Veiculo {
+
 public Moto(String nomeCondutor, String horaEntrada, String placaMoto) {
         super(nomeCondutor, horaEntrada, placaMoto, "Moto");
     }
+
 public void accept(VeiculoVisitor visitor) {
         visitor.visit(this);
-    }}
+    }
+}
 
 ### Princípio de Aberto/Fechado
 
@@ -396,9 +403,13 @@ O princípio de aberto/fechado diz que um código deve estar sempre aberto a ext
 - Interface “PagamentoStrategy” e classes “CarroPagamentoStrategy” e “MotoPagamentoStrategy” que demonstram como é fácil acrescentar uma nova forma de pagamento sem alterar qualquer código existente:
 
 Interface “PagamentoStrategy”
+
 public interface PagamentoStrategy {
-        double calcularPagamento(String horasUtilizadas, String minutosUtilizados); }
+        double calcularPagamento(String horasUtilizadas, String minutosUtilizados); 
+}
+
 Classe “CarroPagamentoStrategy”
+
 public class CarroPagamentoStrategy implements PagamentoStrategy {
     
     @Override
@@ -428,6 +439,7 @@ public class CarroPagamentoStrategy implements PagamentoStrategy {
 }
 
 Classe “MotoPagamentoStrategy”
+
 public class MotoPagamentoStrategy implements PagamentoStrategy {
 
     @Override
@@ -458,14 +470,19 @@ public class MotoPagamentoStrategy implements PagamentoStrategy {
 
 
 ### Princípio de Inversão de Dependência
+
 Usando o mesmo exemplo do princípio anterior, as classes referentes ao padrão Strategy também seguem o princípio de Inversão de Dependência, pois permite que seja possível injetar dependências de estratégias de pagamentos sem o objeto Veículo, tornando o sistema flexível e sendo possível adicionar novas formas de pagamentos
 
 - Interface “PagamentoStrategy” e classes “CarroPagamentoStrategy” e “MotoPagamentoStrategy” que demonstram o Princípio de Inversão de Dependências
 
 Interface “PagamentoStrategy”
+
 public interface PagamentoStrategy {
-        double calcularPagamento(String horasUtilizadas, String minutosUtilizados); }
+        double calcularPagamento(String horasUtilizadas, String minutosUtilizados); 
+}
+
 Classe “CarroPagamentoStrategy”
+
 public class CarroPagamentoStrategy implements PagamentoStrategy {
     
     @Override
@@ -493,7 +510,9 @@ public class CarroPagamentoStrategy implements PagamentoStrategy {
         return valor;
     }
 }
+
 Classe “MotoPagamentoStrategy”
+
 public class MotoPagamentoStrategy implements PagamentoStrategy {
 
     @Override
@@ -527,9 +546,9 @@ public class MotoPagamentoStrategy implements PagamentoStrategy {
 
 ### Conclusão
 
-Nesse trabalho, a partir do uso de padrões e princípios de projeto, conseguimos perceber o quanto isso facilita e permite uma flexibilidade e extensibilidade muito grande no nosso software. Se fizéssemos o mesmo código sem uso dessas boas práticas de projetos, tornaria o código muito mais difícil em questão de coesão, manutecibilidade e flexibilidade. Por exemplo, se não usássemos do padrão Factory na hora de instanciar novos objetos de cada tipo de veículo, poderia se tornar bem mais difícil caso precisássemos futuramente acrescentar algum novo tipo. A mesma coisa com a questão dos pagamentos, usando o padrão Strategy, é bem fácil de criar diferentes estratégias de pagamentos de acordo com cada tipo de veículo, e caso seja preciso acrescentar um novo veículo, é bem simples de criar uma nova estratégia de pagamento para ele. Se não fosse por essas práticas poderia se tornar um código bem complexo e cansativo de se fazer.
+Nesse trabalho, a partir do uso de padrões e princípios de projeto, conseguimos perceber o quanto isso facilita e permite uma flexibilidade e extensibilidade muito grande no nosso software. Se fizéssemos o mesmo código sem uso dessas boas práticas de projetos, tornaria o código muito mais difícil em questão de coesão, manutenibilidade e flexibilidade. Por exemplo, se não usássemos do padrão Factory na hora de instanciar novos objetos de cada tipo de veículo, poderia se tornar bem mais difícil caso precisássemos futuramente acrescentar algum novo tipo. A mesma coisa com a questão dos pagamentos, usando o padrão Strategy, é bem fácil de criar diferentes estratégias de pagamentos de acordo com cada tipo de veículo, e caso seja preciso acrescentar um novo veículo, é bem simples de criar uma nova estratégia de pagamento para ele. Se não fosse por essas práticas poderia se tornar um código bem complexo e cansativo de se fazer.
 
-- Dificuldades encontradas
+### Dificuldades encontradas
 
 Interligar a interface gráfica de acordo com as funcionalidades específicas que o sistema deve ter algumas vezes pode acabar causando algumas confusões e complexidades. Mas com paciência e dedicação resolvemos isso.
 
