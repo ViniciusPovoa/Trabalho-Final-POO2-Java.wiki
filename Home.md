@@ -7,3 +7,130 @@
 
 - Escolhemos esse sistema para desenvolver para promover a tecnologia, desenvolvendo um software que demonstra um interesse em adotar tecnologia avançada para resolver problemas do mundo real, contribuindo para a modernização do setor de estacionamentos, reduzindo assim a burocracia, pois ele simplifica a quantidade papéis e a administração manual, tornando assim o processo mais eficiente e ecológico.
 
+
+Tela Inicial – EasyPark:
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/f9d7cee6-95b9-4b1d-bb37-d1f8e0ac5d94)
+
+Tela de Cadastro: 
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/9e52a430-3e4b-4ed0-ba16-9b6a1a683623)
+
+Tela de Ticket Gerado:
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/b6436534-33db-46d3-8b9c-578d916b27c3)
+
+Tela de Edição de Dados Cadastrais:
+(mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a355c1f7-53b4-48c1-a350-5faa190cb222)
+
+Tela de Finalização com dados do Cliente:
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/08dd53e2-aa18-421c-b68a-d64644a695d8)
+
+•	02 – Padrões de Projeto
+- Utilizamos em nosso projeto diversos Padrões de Projeto, com o objetivo de tornar o software mais extensível e flexível à mudanças futuras, bem como, seguir boas práticas de programação.
+
+- Factory  
+- O padrão Factory foi utilizado para a criação de novos objetos do tipo Moto e Carro, tornando assim um código com menor acoplamento e com mais encapsulamento, visto que o padrão Factory ajuda a encapsular a criação de objetos e facilitando a reutilização do código.
+
+Criamos primeiro uma Interface VeiculoFactory que contém o método ‘criarVeiculo’
+
+public interface VeiculoFactory {
+    Veiculo criarVeiculo(String nomeCondutor, String horaEntrada, String placaCarro);
+}
+ 
+Após isso, cada Objeto do Tipo Carro ou Moto, implementava essa interface através do @Override.
+
+
+CarroFactory Implementando a Interface VeiculoFactory:
+
+public class CarroFactory implements VeiculoFactory {
+  
+       @Override
+    public Veiculo criarVeiculo(String nomeCondutor, String horaEntrada, String placaCarro) {
+        return new Carro(nomeCondutor, horaEntrada, placaCarro);
+    }
+
+MotoFactory Implementando a Interface VeiculoFactory:
+
+    @Override
+    public Veiculo criarVeiculo(String nomeCondutor, String horaEntrada, String placaCarro) {
+        return new Moto(nomeCondutor, horaEntrada, placaCarro);
+    }
+}
+
+- Singleton
+- O padrão Singleton foi utilizado para a criação de uma única instância  da TelaInicial, isso garante que independente de quantas vezes chamarmos o método da classe Singleton ‘getInstance()’, sempre obteremos a mesma instância de ‘Tela Inicial’. 
+
+public class TelaInicialSingleton {
+    private static TelaInicial telaInicial;
+
+    public static TelaInicial getInstance() {
+        if (telaInicial == null) {
+            telaInicial = new TelaInicial();
+        }
+        return telaInicial;
+    }
+}
+
+Classe Estacionamento iniciando uma instância de TelaInicial com Singleton: 
+
+        public static void main(String args[]) {
+         TelaInicial telaInicial = TelaInicialSingleton.getInstance();
+
+- Visitor
+- O padrão Visitor foi utilizado para gerarmos um TicketDialog, através do Visitor, é permitido a funcionalidade de coleta de informações das classes Carro e Moto, sem modificar essas classes diretamente, e essas informações são obtidas para a classe TicketDialog poder extrair e criar um ‘Ticket’.
+
+Classe Abstrata Veículo com método accept:
+
+    public abstract void accept(VeiculoVisitor visitor);
+
+Interface VeiculoVisitor:
+public interface VeiculoVisitor {
+    void visit(Carro carro);
+    void visit(Moto moto);
+    
+    String getNomeCondutor(); 
+    String getAutomovel();
+    String getPlacaVeiculo(); 
+    String getHoraEntrada();
+}
+
+Classe Concreta VeiculoInfoVisitor que implementa VeiculoVisitor, ela obtem os dados para setar no TicketDialog:
+
+public class VeiculoInfoVisitor implements VeiculoVisitor {
+    private String nomeCondutor;
+    private String automovel;
+    private String placaVeiculo;
+    private String horaEntrada;
+
+    @Override
+    public void visit(Carro carro) {
+        nomeCondutor = carro.getNomeCondutor();
+        automovel = carro.getAutomovel();
+        placaVeiculo = carro.getPlacaVeiculo();
+        horaEntrada = carro.getHoraEntrada();
+    }
+
+    @Override
+    public void visit(Moto moto) {
+        nomeCondutor = moto.getNomeCondutor();
+        automovel = moto.getAutomovel();
+        placaVeiculo = moto.getPlacaVeiculo();
+        horaEntrada = moto.getHoraEntrada();
+    }
+
+- Na classe Veículo, que é abstrata, temos um método Accept, que aceita um Objeto como parâmetro
+
+   public abstract void accept(VeiculoVisitor visitor);
+
+-  Cada classe Carro, Moto, são as classes que representam os objetos que podem ser visitados, e cada uma contém um método accept
+
+    public void accept(VeiculoVisitor visitor) {
+        visitor.visit(this);
+    }
+
+
+
+
+
+
+
+
