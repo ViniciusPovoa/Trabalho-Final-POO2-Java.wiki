@@ -550,7 +550,7 @@ public class MotoPagamentoStrategy implements PagamentoStrategy {
 
 Interligar a interface gráfica de acordo com as funcionalidades específicas que o sistema deve ter algumas vezes pode acabar causando algumas confusões e complexidades. Mas com paciência e dedicação resolvemos isso.
 
-Aprender novas práticas de bons projetos e conseguir juntar todas em um único projeto acabou nos confundido em alguns momentos. Por mais que melhore muito o projeto, juntar vários padrões de projeto e também vários princípios de projeto e fazer com que todos trabalhem juntos em alguns momentos tornou o projeto um pouco desafiador de conclui-lo. Mas quando conseguimos fazer tudo funcionar em conjunto aprimorou muito nosso código e o deixo mais coeso e flexível.
+Aprender novas práticas de bons projetos e conseguir juntar todas em um único projeto acabou nos confundindo em alguns momentos. Por mais que melhore muito o projeto, juntar vários padrões de projeto e também vários princípios de projeto e fazer com que todos trabalhem juntos em alguns momentos tornou o projeto um pouco desafiador de conclui-lo. Mas quando conseguimos fazer tudo funcionar em conjunto aprimorou muito nosso código e o deixo mais coeso e flexível.
 
 Em resumo, desenvolver esse software nos proporcionou uma experiência incrível e desafiadora, mas que nos deu muito conhecimento em relação a aplicação de princípios e padrões de projeto, e também em boas práticas no desenvolvimento de software.
 
