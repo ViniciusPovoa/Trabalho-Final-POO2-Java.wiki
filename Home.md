@@ -271,6 +271,278 @@ PagamentoStrategy strategy;
                 strategy = null; // Defina a estratégia padrão ou trate o erro de outra forma
             }
 
+### Princípios de Projeto
+
+Princípio de Substituição de Liskov
+Esse princípio diz que você pode intercambiar subclasses a partir de uma superclasse base sem afetar o programa. No nosso código, as subclasses “Carro” e “Moto” são subclasses usadas de formas diferentes, mas que são derivadas da classe base Veículo
+
+
+- Classe base “Veículo” e as subclasses “Carro” e “Moto”
+
+Classe abstrata “Veículo”
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+
+public abstract class Veiculo {
+     private String nomeCondutor, horaEntrada, placaCarro, automovel;
+     private List<VeiculoObserver> observadores = new ArrayList<>();
+     
+  
+
+    public Veiculo (String nomeCondutor, String horaEntrada, String placaCarro, String automovel) {
+        this.nomeCondutor = nomeCondutor;
+        this.horaEntrada = horaEntrada;
+        this.placaCarro = placaCarro;
+        this.automovel = automovel;
+    }
+
+    
+    public void getLabel(String label){
+        System.out.println(label);
+    }
+    
+    
+    public String getAutomovel() {
+        return automovel;
+    }
+
+    
+    public void setAutomovel(String automovel) {
+        this.automovel = automovel;
+    }
+
+        public String obterHora() {
+
+        Date data = new Date();
+        SimpleDateFormat formatar = new SimpleDateFormat("HH:mm");
+        String dataFormatada = formatar.format(data);
+        return dataFormatada;
+    }
+    
+    
+    
+    public String getNomeCondutor() {
+        return nomeCondutor;
+    }
+
+    public void setNomeCondutor(String nomeCondutor) {
+        this.nomeCondutor = nomeCondutor;
+    }
+
+    public String getHoraEntrada() {
+        return horaEntrada;
+    }
+
+    public void setHoraEntrada(String horaEntrada) {
+        this.horaEntrada = horaEntrada;
+    }
+
+    public String getPlacaVeiculo() {
+        return placaCarro;
+    }
+
+    public void setPlacaVeiculo(String placaCarro) {
+        this.placaCarro = placaCarro;
+    }
+    
+    public void adicionarObservador(VeiculoObserver observador) {
+        observadores.add(observador);
+    }
+
+    public void atualizarVeiculo(String nome, String tipo, String placa, String hora) {
+        this.nomeCondutor = nome;
+        this.automovel = tipo;
+        this.placaCarro = placa;
+        this.horaEntrada = hora;
+        notificarObservadores();
+    }
+ private void notificarObservadores() {
+        for (VeiculoObserver observador : observadores) {
+            observador.veiculoAtualizado(nomeCondutor, automovel, placaCarro, horaEntrada);
+        }
+    }
+public abstract void accept(VeiculoVisitor visitor);}
+
+Subclasse “Carro”
+
+public class Carro extends Veiculo {
+
+    public Carro(String nomeCondutor, String horaEntrada, String placaCarro) {
+        super(nomeCondutor, horaEntrada, placaCarro, "Carro");
+    }
+
+    public void accept(VeiculoVisitor visitor) {
+        visitor.visit(this);
+    }
+}
+
+Subclasse “Moto”
+public class Moto extends Veiculo {
+public Moto(String nomeCondutor, String horaEntrada, String placaMoto) {
+        super(nomeCondutor, horaEntrada, placaMoto, "Moto");
+    }
+public void accept(VeiculoVisitor visitor) {
+        visitor.visit(this);
+    }}
+
+### Princípio de Aberto/Fechado
+
+O princípio de aberto/fechado diz que um código deve estar sempre aberto a extensões, mas fechado para modificações. No nosso código a gente deixou adaptável para que siga esse princípio. Por exemplo, você pode adicionar novos tipos de veículos que irão se derivar da classe Veículo, além de carros e motos, sem que seja necessário afetar o código existente. O mesmo acontece com os tipos de pagamentos, você pode adicionar novas formas de pagamentos, sem que já afete as formas já existentes.
+
+- Interface “PagamentoStrategy” e classes “CarroPagamentoStrategy” e “MotoPagamentoStrategy” que demonstram como é fácil acrescentar uma nova forma de pagamento sem alterar qualquer código existente:
+
+Interface “PagamentoStrategy”
+public interface PagamentoStrategy {
+        double calcularPagamento(String horasUtilizadas, String minutosUtilizados); }
+Classe “CarroPagamentoStrategy”
+public class CarroPagamentoStrategy implements PagamentoStrategy {
+    
+    @Override
+    public double calcularPagamento(String horasUtilizadas, String minutosUtilizados) {
+        int horas = Integer.parseInt(horasUtilizadas);
+        int minutos = Integer.parseInt(minutosUtilizados);
+
+        // Converter o tempo total em minutos
+        int tempoTotalMin = horas * 60 + minutos;
+
+        double valor = 0.0;
+
+        // Lógica de cálculo para carros
+        if (tempoTotalMin < 60) {
+            valor = 2.00;
+        } else if (tempoTotalMin == 60) {
+            valor = 4.00;
+        } else if (tempoTotalMin > 60 && tempoTotalMin < 120) {
+            valor = 6.00;
+        } else {
+            // Cálculo adicional, se necessário
+            valor = tempoTotalMin * 0.066;
+        }
+
+        return valor;
+    }
+}
+
+Classe “MotoPagamentoStrategy”
+public class MotoPagamentoStrategy implements PagamentoStrategy {
+
+    @Override
+    public double calcularPagamento(String horasUtilizadas, String minutosUtilizados) {
+        int horas = Integer.parseInt(horasUtilizadas);
+        int minutos = Integer.parseInt(minutosUtilizados);
+
+        // converte o tempo total em minutos
+        int tempoTotalMin = horas * 60 + minutos;
+
+        double valor = 0.0;
+
+ 
+        if (tempoTotalMin < 60) {
+            valor = 1.00;
+        } else if (tempoTotalMin == 60) {
+            valor = 2.00;
+        } else if (tempoTotalMin > 60 && tempoTotalMin < 120) {
+            valor = 3.00;
+        } else {
+
+            valor = tempoTotalMin * 0.033;
+        }
+
+        return valor;
+    }
+}
+
+
+### Princípio de Inversão de Dependência
+Usando o mesmo exemplo do princípio anterior, as classes referentes ao padrão Strategy também seguem o princípio de Inversão de Dependência, pois permite que seja possível injetar dependências de estratégias de pagamentos sem o objeto Veículo, tornando o sistema flexível e sendo possível adicionar novas formas de pagamentos
+
+- Interface “PagamentoStrategy” e classes “CarroPagamentoStrategy” e “MotoPagamentoStrategy” que demonstram o Princípio de Inversão de Dependências
+
+Interface “PagamentoStrategy”
+public interface PagamentoStrategy {
+        double calcularPagamento(String horasUtilizadas, String minutosUtilizados); }
+Classe “CarroPagamentoStrategy”
+public class CarroPagamentoStrategy implements PagamentoStrategy {
+    
+    @Override
+    public double calcularPagamento(String horasUtilizadas, String minutosUtilizados) {
+        int horas = Integer.parseInt(horasUtilizadas);
+        int minutos = Integer.parseInt(minutosUtilizados);
+
+        // Converter o tempo total em minutos
+        int tempoTotalMin = horas * 60 + minutos;
+
+        double valor = 0.0;
+
+        // Lógica de cálculo para carros
+        if (tempoTotalMin < 60) {
+            valor = 2.00;
+        } else if (tempoTotalMin == 60) {
+            valor = 4.00;
+        } else if (tempoTotalMin > 60 && tempoTotalMin < 120) {
+            valor = 6.00;
+        } else {
+            // Cálculo adicional, se necessário
+            valor = tempoTotalMin * 0.066;
+        }
+
+        return valor;
+    }
+}
+Classe “MotoPagamentoStrategy”
+public class MotoPagamentoStrategy implements PagamentoStrategy {
+
+    @Override
+    public double calcularPagamento(String horasUtilizadas, String minutosUtilizados) {
+        int horas = Integer.parseInt(horasUtilizadas);
+        int minutos = Integer.parseInt(minutosUtilizados);
+
+        // converte o tempo total em minutos
+        int tempoTotalMin = horas * 60 + minutos;
+
+        double valor = 0.0;
+
+ 
+        if (tempoTotalMin < 60) {
+            valor = 1.00;
+        } else if (tempoTotalMin == 60) {
+            valor = 2.00;
+        } else if (tempoTotalMin > 60 && tempoTotalMin < 120) {
+            valor = 3.00;
+        } else {
+
+            valor = tempoTotalMin * 0.033;
+        }
+
+        return valor;
+    }
+}
+
+
+
+
+### Conclusão
+
+Nesse trabalho, a partir do uso de padrões e princípios de projeto, conseguimos perceber o quanto isso facilita e permite uma flexibilidade e extensibilidade muito grande no nosso software. Se fizéssemos o mesmo código sem uso dessas boas práticas de projetos, tornaria o código muito mais difícil em questão de coesão, manutecibilidade e flexibilidade. Por exemplo, se não usássemos do padrão Factory na hora de instanciar novos objetos de cada tipo de veículo, poderia se tornar bem mais difícil caso precisássemos futuramente acrescentar algum novo tipo. A mesma coisa com a questão dos pagamentos, usando o padrão Strategy, é bem fácil de criar diferentes estratégias de pagamentos de acordo com cada tipo de veículo, e caso seja preciso acrescentar um novo veículo, é bem simples de criar uma nova estratégia de pagamento para ele. Se não fosse por essas práticas poderia se tornar um código bem complexo e cansativo de se fazer.
+
+- Dificuldades encontradas
+
+Interligar a interface gráfica de acordo com as funcionalidades específicas que o sistema deve ter algumas vezes pode acabar causando algumas confusões e complexidades. Mas com paciência e dedicação resolvemos isso.
+
+Aprender novas práticas de bons projetos e conseguir juntar todas em um único projeto acabou nos confundido em alguns momentos. Por mais que melhore muito o projeto, juntar vários padrões de projeto e também vários princípios de projeto e fazer com que todos trabalhem juntos em alguns momentos tornou o projeto um pouco desafiador de conclui-lo. Mas quando conseguimos fazer tudo funcionar em conjunto aprimorou muito nosso código e o deixo mais coeso e flexível.
+
+Em resumo, desenvolver esse software nos proporcionou uma experiência incrível e desafiadora, mas que nos deu muito conhecimento em relação a aplicação de princípios e padrões de projeto, e também em boas práticas no desenvolvimento de software.
+
+### Integrantes do Grupo:
+
+Diogo Miranda Silva 12121BSI267
+Vinícius Horácio Marques Póvoa 12121BSI267
+
+
 
 
 
