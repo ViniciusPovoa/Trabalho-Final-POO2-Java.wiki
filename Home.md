@@ -40,7 +40,7 @@
 
 
 
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/08dd53e2-aa18-421c-b68a-d64644a695d8)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/5c9a9e81-e137-43b7-a63a-804e9ec4d102)
 > Essas são as interfaces do projeto.
 
 
