@@ -161,7 +161,8 @@ public interface VeiculoObserver {
     void veiculoAtualizado(String nome, String tipo, String placa, String hora);
 }
 
-- A classe abstrata Veiculo implementa os métodos adicionarObservador e notificarObservadores de acordo com o sistema, e implementa também o método atualizarVeiculo que atualiza as informações do veículo e notifica os observadores dessas mudanças
+- A classe abstrata Veiculo implementa os métodos adicionarObservador e notificarObservadores de acordo com o sistema, e implementa também o método atualizarVeiculo que atualiza as informações do veículo e notifica os observadores dessas mudanças.
+
 
 public void adicionarObservador(VeiculoObserver observador) {
         observadores.add(observador);
