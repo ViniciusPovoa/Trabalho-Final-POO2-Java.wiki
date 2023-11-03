@@ -274,7 +274,10 @@ PagamentoStrategy strategy;
 
 ### Princípios de Projeto
 
+Os princípios de projeto são a base para criar código robusto e escalável. Eles promovem a reutilização de código, a clareza e a manutenibilidade, tornando o desenvolvimento mais eficiente. Em nosso projeto, utilizamos alguns Princípios, os quais podem ser citados e demonstrados:
+
 Princípio de Substituição de Liskov
+
 Esse princípio diz que você pode intercambiar subclasses a partir de uma superclasse base sem afetar o programa. No nosso código, as subclasses “Carro” e “Moto” são subclasses usadas de formas diferentes, mas que são derivadas da classe base Veículo
 
 
