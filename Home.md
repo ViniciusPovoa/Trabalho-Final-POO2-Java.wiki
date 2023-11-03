@@ -12,16 +12,18 @@
 
 - Escolhemos esse sistema para desenvolver para promover a tecnologia, desenvolvendo um software que demonstra um interesse em adotar tecnologia avançada para resolver problemas do mundo real, contribuindo para a modernização do setor de estacionamentos, reduzindo assim a burocracia, pois ele simplifica a quantidade papéis e a administração manual, tornando assim o processo mais eficiente e ecológico.
 
+> Acima: Tela Inicial – EasyPark
+
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/a672e38f-d388-47af-a310-c41adb61563c)
 
-> Acima: Tela Inicial – EasyPark
+
 
 
 
 
 > Tela de Cadastro:
 
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/86a491ff-d71b-47d3-b504-3797fbcb8c2f)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/4f38286f-b5b7-4f49-8c03-13c64bc12a00)
 
 
 
