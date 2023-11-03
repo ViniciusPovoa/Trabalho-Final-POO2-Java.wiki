@@ -21,9 +21,9 @@
 ![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/9e52a430-3e4b-4ed0-ba16-9b6a1a683623)
 
 
+> Tela com o TicketGerado:
 
-
-![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/b6436534-33db-46d3-8b9c-578d916b27c3)
+![image](https://github.com/ViniciusPovoa/Trabalho-Final-POO2-Java/assets/111245979/e0b5faa1-68c6-45c7-b689-dab12d834f67)
 > Tela de Edição de Dados Cadastrais: (mesma interface do Cadastro, entretanto, com dados já preenchidos para edição)
 
 
