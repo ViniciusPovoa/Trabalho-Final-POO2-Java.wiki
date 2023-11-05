@@ -272,7 +272,7 @@ PagamentoStrategy strategy;
                 strategy = null; // Defina a estratégia padrão ou trate o erro de outra forma
             }
 
-# Princípios de Projeto
+# 03 - Princípios de Projeto
 
 Os princípios de projeto são a base para criar código robusto e escalável. Eles promovem a reutilização de código, a clareza e a manutenibilidade, tornando o desenvolvimento mais eficiente. Em nosso projeto, utilizamos alguns Princípios, os quais podem ser citados e demonstrados:
 
