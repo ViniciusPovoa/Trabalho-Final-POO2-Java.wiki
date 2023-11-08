@@ -554,7 +554,7 @@ Aprender novas práticas de bons projetos e conseguir juntar todas em um único 
 
 Em resumo, desenvolver esse software nos proporcionou uma experiência incrível e desafiadora, mas que nos deu muito conhecimento em relação a aplicação de princípios e padrões de projeto, e também em boas práticas no desenvolvimento de software.
 
-### Integrantes do Grupo:
+### Autores:
 
 Diogo Miranda Silva 12121BSI267
 Vinícius Horácio Marques Póvoa 12121BSI207
